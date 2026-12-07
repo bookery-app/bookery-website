@@ -201,6 +201,10 @@ legend{font-weight:600;margin-bottom:10px}
 .note.error{color:#D0443A;font-weight:600}
 @media (max-width:800px){.contact{padding:72px 0}.contact .wrap{grid-template-columns:1fr;gap:28px}form{padding:20px}}
 
+/* Von den Fragen direkt ins Kontaktformular */
+.pg.faq{padding-bottom:56px}
+.bridge{display:block;margin-top:64px;font-size:clamp(2rem,5vw,3.6rem);line-height:1.08;letter-spacing:-.025em;text-decoration:none;text-wrap:balance}
+.bridge::after{content:"↓";display:block;margin-top:14px;font-size:.8em;color:var(--accent)}
 footer{background:var(--foot,#16241B);color:#fff;padding:72px 0 40px;font:400 .94rem/1.6 var(--sans)}
 footer a{text-decoration:none;color:rgb(255 255 255/.78)}
 footer a:hover{color:#fff;text-decoration:underline}
@@ -329,27 +333,22 @@ footer .asb:hover{text-decoration:none}
   <div class="act"><a class="asb" href="https://apps.apple.com/app/id6819163618" aria-label="bookery im App Store laden"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Laden im</small><b>App Store</b></span></a><span class="qr"><img src="qr-bookery.svg" width="56" height="56" alt="QR-Code: bookery im App Store">Mit dem iPhone<br>scannen</span></div>
 </section>
 
-<section class="pg" id="fragen" data-name="Fragen" style="border-top:1px solid var(--rule)">
+<section class="pg faq" id="fragen" data-name="Fragen" style="border-top:1px solid var(--rule)">
   <p class="folio">Seite 6</p>
   <h2>Häufige Fragen</h2>
   <div style="margin-top:24px">
-    <details><summary>Was kostet bookery?</summary><p>Laden ist kostenlos, und 14 Tage lang kannst du alles nutzen. Danach schaltest du bookery mit einem einmaligen Kauf von 2,99 € frei – kein Abo, keine Werbung. Über die Familienfreigabe gilt der Kauf auch für deine Familie.</p></details>
-    <details><summary>Was passiert nach den 14 Tagen, wenn ich nicht kaufe?</summary><p>Deine Bücher bleiben: Du kannst sie weiter ansehen, Lesestand, Bewertungen und Notizen ändern und ein Backup machen. Neue Bücher hinzufügen, Lesesitzungen, dein Lesejahr, Kosten, Reihen als Ordner und weitere Regale gibt es dann nur mit dem Kauf.</p></details>
-    <details><summary>Wo liegen meine Bücher?</summary><p>Nur auf deinem iPhone. Es gibt kein Konto, und deine Bücher landen auf keinem Server von bookery – wir sehen sie nicht. Gesichert werden sie mit dem iCloud- oder Computer-Backup deines iPhones.</p></details>
-    <details><summary>Wie nehme ich meine Bibliothek auf ein neues iPhone mit?</summary><p>Entweder über das normale iPhone-Backup, oder in bookery unter Einstellungen → „Backup exportieren“. Die Datei z. B. in iCloud Drive ablegen und auf dem neuen iPhone mit „Backup einspielen“ zurückholen.</p></details>
+    <details><summary>Wie nehme ich meine Bibliothek auf ein neues iPhone mit?</summary><p>Entweder über das normale iPhone-Backup, oder in bookery unter Einstellungen → „Backup exportieren“. Die Datei z. B. in iCloud Drive ablegen und auf dem neuen iPhone mit „Backup einspielen“ zurückholen. Deinen Kauf holst du mit derselben Apple-ID über „Käufe wiederherstellen“ zurück, du zahlst nur einmal.</p></details>
     <details><summary>Ich komme von Bookie, Goodreads oder Kindle. Kann ich meine Bücher mitnehmen?</summary><p>Ja. Exportiere deine Bibliothek als CSV-Datei – bei Goodreads im Browser unter „Import and export“ – und wähle in bookery „Bücher aus Bookie holen“ bzw. „Bücher aus Goodreads holen“. Für Kindle forderst du bei Amazon unter „Meine Daten anfordern“ deine Kindle-Daten an und wählst „Bücher aus Kindle holen“. Du findest das auf der Startseite und in den Einstellungen unter „Von anderer App wechseln“.</p></details>
     <details><summary>Die Buchsuche findet mein Buch nicht.</summary><p>Probier die ISBN (steht über dem Strichcode) oder scanne den Strichcode direkt. Klappt das auch nicht, leg das Buch über „Manuell“ an – ein Coverfoto kannst du selbst aufnehmen.</p></details>
     <details><summary>Wie lösche ich alle meine Daten?</summary><p>In bookery unter Einstellungen → „Alle Daten löschen“, oder indem du die App löschst. Da alles nur auf deinem iPhone liegt, ist danach nichts mehr übrig.</p></details>
-    <details><summary>Wie nehme ich den Kauf auf ein neues iPhone mit?</summary><p>Mit derselben Apple-ID in bookery unter Einstellungen → „bookery freischalten“ → „Käufe wiederherstellen“ tippen. Du zahlst nur einmal.</p></details>
-    <details><summary>Ich war bei der Beta dabei. Was jetzt?</summary><p>Danke fürs Mittesten! Exportier zur Sicherheit ein Backup (Einstellungen → „Backup exportieren“) und lade bookery dann aus dem App Store – deine Bücher bleiben erhalten. Mit dem Code aus meiner Mail schaltest du bookery unter Einstellungen → „bookery freischalten“ → „Code einlösen“ kostenlos frei.</p></details>
   </div>
-  <p style="margin-top:32px">Nicht dabei? <a href="#kontakt">Schreib uns.</a></p>
+  <a class="bridge" href="#kontakt">Deine Frage ist nicht dabei?</a>
 </section>
 <section class="contact" id="kontakt" data-name="Kontakt">
   <div class="wrap">
     <div class="intro">
-      <h2>Fehlt dir was?</h2>
-      <p>Du brauchst Hilfe, hast eine Idee oder wünschst dir etwas für bookery? Ein paar Zeilen genügen, wir melden uns per E-Mail.</p>
+      <h2>Dann schreib uns.</h2>
+      <p>Egal ob Frage, Fehler, Idee oder Wunsch für bookery: Ein paar Zeilen genügen, wir melden uns per E-Mail.</p>
       <p>Lieber direkt: <a href="mailto:support@bookery-app.de">support@bookery-app.de</a></p>
     </div>
     <form id="cform" action="/api/kontakt" method="post" novalidate>
