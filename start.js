@@ -30,7 +30,7 @@
   }
   apply();
   dark.addEventListener('change', apply);
-  // Farbwahl: gilt für die ganze Seite, mit Farbklecksen von der Stelle des Antippens aus.
+  // Farbwahl: gilt für die ganze Seite und breitet sich als Welle von der Stelle des Antippens aus.
   window.bookeryFarbe = (id, el) => {
     if (!P[id] || id === current) return;
     const wechseln = () => {
@@ -38,9 +38,9 @@
       try { localStorage.setItem('bookery.palette', current); } catch (e) {}
       apply();
     };
-    if (!window.bookeryKlecks) return wechseln();
+    if (!window.bookeryWelle) return wechseln();
     const r = el.getBoundingClientRect();
-    window.bookeryKlecks(r.left + r.width / 2, r.top + r.height / 2, [P[id].accent[0], P[id].soft[0], P[id].accent[0]], wechseln);
+    window.bookeryWelle(r.left + r.width / 2, r.top + r.height / 2, P[id].accent[0], wechseln);
   };
   $$('#icons button').forEach(b => b.addEventListener('click', () => window.bookeryFarbe(b.dataset.p, b)));
 
