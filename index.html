@@ -110,10 +110,12 @@ body{background:var(--page);color:var(--ink);font:18px/1.65 var(--serif)}
 .pg>.folio{grid-column:1;grid-row:1 / span 3;font-style:italic;font-size:.95rem;opacity:.6;padding-top:.6em}
 .lead{font-size:1.15rem;margin-top:12px}
 @media (max-width:760px){.pg{grid-template-columns:1fr;padding:72px 0}.pg>*,.pg>.folio{grid-column:1;grid-row:auto}}
-.vows{list-style:none;padding:0;margin-top:32px}
-.vows li{display:grid;grid-template-columns:12em 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--rule)}
-.vows h3{font-size:1.25rem}
-@media (max-width:560px){.vows li{grid-template-columns:1fr;gap:4px}}
+.vow{background:var(--brand);color:#fff;border-radius:28px;padding:clamp(28px,5vw,64px)}
+.vow h2{font-size:clamp(2.3rem,6.8vw,5.1rem);line-height:.98;letter-spacing:-.035em;hyphens:manual;overflow-wrap:break-word}
+.vow h2 span{display:block}
+.vow p{font-size:clamp(1.1rem,1.8vw,1.35rem);line-height:1.45;max-width:34em;margin-top:clamp(18px,3vw,30px)}
+.vow-note{max-width:40em;margin-top:28px;font-size:1rem;line-height:1.6}
+.vow-note b{font-weight:600}
 
 .band{background:var(--paper);padding:90px 0 70px}
 .reel{display:flex;gap:16px;overflow-x:auto;padding:36px max(20px,calc((100vw - 1080px)/2)) 12px;scroll-snap-type:x mandatory;scroll-padding-inline:max(20px,calc((100vw - 1080px)/2));scrollbar-width:none}
@@ -230,13 +232,11 @@ footer .asb:hover{text-decoration:none}
 
 <section class="pg" id="privat" data-name="Privat">
   <p class="folio">Seite 2</p>
-  <h2>Deine Bücher gehören dir.</h2>
-  <p class="lead">bookery hat keinen eigenen Server. Was du liest, bleibt auf deinem iPhone – wir sehen deine Daten nicht.</p>
-  <ul class="vows">
-    <li><h3>Nur auf deinem iPhone</h3><span>Bücher, Notizen und Bewertungen liegen auf deinem Gerät und im Backup, das du selbst bestimmst.</span></li>
-    <li><h3>Kein Konto</h3><span>Keine Anmeldung, kein Passwort. App öffnen und loslegen.</span></li>
-    <li><h3>Kein Tracking</h3><span>Keine Werbung, keine Analyse, keine Weitergabe deines Leseverhaltens.</span></li>
-  </ul>
+  <div class="vow">
+    <h2><span>Kein Konto.</span><span>Keine Daten&shy;sammlung.</span></h2>
+    <p>Deine Bücher gehören dir. Bibliothek, Notizen und Bewertungen liegen nur auf deinem iPhone, nicht bei uns. Keine Anmeldung, keine Werbung, kein Tracking.</p>
+  </div>
+  <p class="vow-note"><b>Ins Netz geht nur, was du selbst anstößt:</b> Suchst du ein Buch, gehen Suchbegriff oder ISBN an öffentliche Kataloge und Dienste. Schickst du uns Feedback oder eine Nachricht, bekommen wir genau diese.</p>
   <p class="more-link"><a href="datenschutz.html">Datenschutzerklärung lesen</a></p>
 </section>
 
