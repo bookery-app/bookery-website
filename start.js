@@ -22,7 +22,7 @@
     const set = (k, v) => root.style.setProperty('--' + k, v);
     set('accent', pal.accent[i]); set('brand', pal.accent[0]); set('ink', pal.ink[i]); set('soft', pal.soft[i]);
     set('paper', i ? pal.card[1] : pal.paper[0]); set('surface', i ? pal.card[1] : '#FFFFFF');
-    set('page', i ? pal.paper[1] : '#FBFCF9'); set('rule', i ? pal.border[1] : pal.border[0]);
+    set('page', i ? pal.paper[1] : '#FBFCF9'); set('foot', pal.paper[1]); set('rule', i ? pal.border[1] : pal.border[0]);
     $$('meta[name="theme-color"]').forEach(m => m.setAttribute('content', i ? pal.paper[1] : '#FBFCF9'));
     $$('.ic').forEach(img => img.src = 'icons/' + current + '.png');
     $$('#icons button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === current));

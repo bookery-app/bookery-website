@@ -175,12 +175,26 @@ legend{font-weight:600;margin-bottom:10px}
 .note.error{color:#D0443A;font-weight:600}
 @media (max-width:800px){.contact{padding:72px 0}.contact .wrap{grid-template-columns:1fr;gap:28px}form{padding:20px}}
 
-footer{border-top:1px solid var(--rule);padding:30px 0 90px;font-size:.9rem}
-footer .wrap{display:flex;flex-wrap:wrap;gap:20px}
+footer{background:var(--foot,#16241B);color:#fff;padding:72px 0 40px;font:400 .94rem/1.6 var(--sans)}
+footer a{text-decoration:none;color:rgb(255 255 255/.78)}
+footer a:hover{color:#fff;text-decoration:underline}
+footer :focus-visible{outline-color:#fff}
+.foot{display:grid;grid-template-columns:1.7fr 1fr 1.3fr 1fr;gap:40px 32px}
+.foot h2{font:600 .94rem/1.4 var(--sans);letter-spacing:0;margin-bottom:14px}
+.foot ul{list-style:none;padding:0;display:grid;gap:9px}
+footer .brand{color:#fff;font:400 1.4rem var(--serif)}
+footer .brand:hover{text-decoration:none}
+.foot-about p{margin:14px 0 22px;max-width:30ch;color:rgb(255 255 255/.78)}
+footer .asb{color:#fff;box-shadow:0 0 0 1px rgb(255 255 255/.35)}
+footer .asb:hover{text-decoration:none}
+.legal{margin-top:56px;padding-top:24px;border-top:1px solid rgb(255 255 255/.16);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;font-size:.8rem;color:rgb(255 255 255/.6)}
+.legal p{max-width:70ch}
+@media (prefers-color-scheme:dark){footer{background:color-mix(in srgb,var(--foot,#16241B) 65%,#000)}}
+@media (max-width:860px){.foot{grid-template-columns:1fr 1fr}.foot-about{grid-column:1/-1}}
+@media (max-width:560px){.foot nav:nth-of-type(2){order:1;grid-column:1/-1}}
 
 .qr{display:flex;align-items:center;gap:10px;font:400 .85rem/1.35 var(--sans)}
 .more-link{margin-top:24px}
-footer small{margin-left:auto;opacity:.7}
 </style>
 </head>
 <body>
@@ -322,7 +336,33 @@ footer small{margin-left:auto;opacity:.7}
   </div>
 </section>
 </main>
-<footer><div class="wrap"><a href="#kontakt">Kontakt</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a><small>Eine App von dustingotte, © 2026 Dustin Götte</small></div></footer>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-about">
+        <a class="brand" href="/"><img class="ic" src="icons/sage.png" alt="" width="30" height="30">bookery</a>
+        <p>Dein Lesetagebuch für das iPhone. Privat, ohne Konto und ohne Werbung.</p>
+        <a class="asb" href="https://apps.apple.com/app/id6819163618" aria-label="bookery im App Store laden"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Laden im</small><b>App Store</b></span></a>
+      </div>
+      <nav aria-labelledby="f-app">
+        <h2 id="f-app">App</h2>
+        <ul><li><a href="#einblick">Einblick</a></li><li><a href="#funktionen">Funktionen</a></li><li><a href="#farben">Farben</a></li><li><a href="#preis">Preis</a></li></ul>
+      </nav>
+      <nav aria-labelledby="f-hilfe">
+        <h2 id="f-hilfe">Hilfe</h2>
+        <ul><li><a href="#fragen">Häufige Fragen</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="mailto:support@bookery-app.de">support@bookery-app.de</a></li></ul>
+      </nav>
+      <nav aria-labelledby="f-recht">
+        <h2 id="f-recht">Rechtliches</h2>
+        <ul><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="impressum.html">Impressum</a></li></ul>
+      </nav>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dustin Götte. Eine App von dustingotte.</span>
+      <p>Apple, das Apple-Logo und iPhone sind Marken der Apple Inc., die in den USA und anderen Ländern eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc.</p>
+    </div>
+  </div>
+</footer>
 
 <script src="start.js"></script>
 </body>
