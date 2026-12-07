@@ -26,17 +26,26 @@
     $$('meta[name="theme-color"]').forEach(m => m.setAttribute('content', i ? pal.paper[1] : '#FBFCF9'));
     $$('.ic').forEach(img => img.src = 'icons/' + current + '.png');
     $$('#icons button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === current));
+    dispatchEvent(new CustomEvent('bookery:palette', { detail: current }));
   }
   apply();
   dark.addEventListener('change', apply);
-  $$('#icons button').forEach(b => b.addEventListener('click', () => {
-    current = b.dataset.p;
-    try { localStorage.setItem('bookery.palette', current); } catch (e) {}
-    apply();
-  }));
+  // Farbwahl: gilt für die ganze Seite, mit Farbklecksen von der Stelle des Antippens aus.
+  window.bookeryFarbe = (id, el) => {
+    if (!P[id] || id === current) return;
+    const wechseln = () => {
+      current = id;
+      try { localStorage.setItem('bookery.palette', current); } catch (e) {}
+      apply();
+    };
+    if (!window.bookeryKlecks) return wechseln();
+    const r = el.getBoundingClientRect();
+    window.bookeryKlecks(r.left + r.width / 2, r.top + r.height / 2, [P[id].accent[0], P[id].soft[0], P[id].accent[0]], wechseln);
+  };
+  $$('#icons button').forEach(b => b.addEventListener('click', () => window.bookeryFarbe(b.dataset.p, b)));
 
   // Story im Kopf
-  const colors = ['#47785B', '#336A98', '#B0405F', '#634EA8', '#283C34'];
+  const colors = [P[current].accent[0], '#336A98', '#B0405F', '#634EA8', '#283C34'];
   const slides = $$('.slide'), bars = $$('#bars b'), pause = $('.pause'), DUR = 3800;
   let idx = 0, done = 0, last = null, paused = reduce;
   const go = n => {
@@ -59,6 +68,10 @@
   $('.tap.prev').addEventListener('click', () => go(idx - 1));
   pause.addEventListener('click', () => { paused = !paused; label(); });
   label(); go(0); requestAnimationFrame(tick);
+  addEventListener('bookery:palette', e => {
+    colors[0] = P[e.detail].accent[0];
+    if (idx === 0) $('#k2').style.setProperty('--s', colors[0]);
+  });
 
   // Inhaltsverzeichnis aufklappen
   $$('.toc button').forEach(b => b.addEventListener('click', () => {
