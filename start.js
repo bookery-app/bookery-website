@@ -62,7 +62,12 @@
   addEventListener('hashchange', () => { if (location.hash === '#farben') oeffnen(); });
 
   // Story im Kopf
-  const colors = [P[current].accent[0], '#336A98', '#B0405F', '#634EA8', '#283C34'];
+  // Alle Bilder der Story in Tönen der gewählten Farbwelt (dunkel genug für weiße Schrift)
+  const toene = id => {
+    const a = P[id].accent[0], tinte = P[id].ink[0];
+    return [a, `color-mix(in srgb, ${a} 62%, ${tinte})`, `color-mix(in srgb, ${a} 84%, #000)`, `color-mix(in srgb, ${a} 42%, ${tinte})`, tinte];
+  };
+  let colors = toene(current);
   const slides = $$('.slide'), bars = $$('#bars b'), pause = $('.pause'), DUR = 3800;
   let idx = 0, done = 0, last = null, paused = reduce;
   const go = n => {
@@ -89,8 +94,8 @@
   addEventListener('bookery:los', () => go(0));
   if (offen()) oeffnen();
   addEventListener('bookery:palette', e => {
-    colors[0] = P[e.detail].accent[0];
-    if (idx === 0) $('#k2').style.setProperty('--s', colors[0]);
+    colors = toene(e.detail);
+    $('#k2').style.setProperty('--s', colors[idx]);
   });
 
   // Inhaltsverzeichnis aufklappen
