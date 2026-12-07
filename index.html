@@ -143,11 +143,19 @@ body{background:var(--page);color:var(--ink);font:18px/1.65 var(--serif)}
 .allf>summary::after,.allf[open]>summary::after{content:none}
 .allf .toc .body p{padding:0}
 @media (max-width:760px){.lz{padding:72px 0}}
-.icons{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.icons button{all:unset;cursor:pointer;border-radius:16px;transition:transform .3s cubic-bezier(.2,.8,.2,1.3)}
-.icons img{width:64px;height:64px;border-radius:15px}
-.icons button[aria-pressed=true]{transform:translateY(-8px) scale(1.08)}
-.icons button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+/* Eingang: erst eine Farbe wählen */
+.gate{display:none;position:fixed;inset:0;z-index:200;background:var(--page);overflow:auto;flex-direction:column;align-items:center;justify-content:safe center;gap:22px;padding:40px 20px;text-align:center}
+.farbwahl .gate{display:flex}
+html.farbwahl,.farbwahl body{overflow:hidden}
+.gate h2{font-size:clamp(2.8rem,8vw,6rem);line-height:.98;letter-spacing:-.035em}
+.gate p{margin:0 auto;font-size:1.2rem}
+.gate nav{display:flex;gap:20px;font:400 .85rem var(--sans);margin-top:26px;opacity:.75}
+.icons{display:grid;grid-template-columns:repeat(6,auto);gap:28px;margin-top:20px}
+.icons button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:10px;font:600 .9rem var(--sans);transition:transform .3s cubic-bezier(.2,.8,.2,1.3)}
+.icons img{width:96px;height:96px;border-radius:22px;box-shadow:0 18px 30px -16px rgba(0,0,0,.45)}
+.icons button:hover,.icons button:focus-visible{transform:translateY(-8px) scale(1.06)}
+.icons button:focus-visible img{outline:3px solid var(--ink);outline-offset:4px}
+@media (max-width:760px){.icons{grid-template-columns:repeat(3,auto);gap:24px 28px}.icons img{width:76px;height:76px;border-radius:18px}}
 
 .free{font-size:clamp(3.2rem,9vw,7rem);line-height:.98;letter-spacing:-.035em}
 .then{margin-top:14px;font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.2}
@@ -216,6 +224,13 @@ footer .asb:hover{text-decoration:none}
 </style>
 </head>
 <body>
+<div class="gate" id="farben" role="dialog" aria-modal="true" aria-labelledby="gate-titel">
+  <h2 id="gate-titel">Wähl deine Farbe.</h2>
+  <p>Tipp eine an, dann geht’s los. Genau so färbst du auch die App.</p>
+  <div class="icons" id="icons" role="group" aria-label="Farbwelt wählen"><button type="button" data-p="sage" aria-pressed="false" aria-label="Salbei"><img src="icons/sage.png" alt="" width="64" height="64"><span>Salbei</span></button><button type="button" data-p="rose" aria-pressed="false" aria-label="Rosé"><img src="icons/rose.png" alt="" width="64" height="64"><span>Rosé</span></button><button type="button" data-p="lavender" aria-pressed="false" aria-label="Lavendel"><img src="icons/lavender.png" alt="" width="64" height="64"><span>Lavendel</span></button><button type="button" data-p="sky" aria-pressed="false" aria-label="Himmel"><img src="icons/sky.png" alt="" width="64" height="64"><span>Himmel</span></button><button type="button" data-p="peach" aria-pressed="false" aria-label="Pfirsich"><img src="icons/peach.png" alt="" width="64" height="64"><span>Pfirsich</span></button><button type="button" data-p="graphite" aria-pressed="false" aria-label="Graphit"><img src="icons/graphite.png" alt="" width="64" height="64"><span>Graphit</span></button></div>
+  <nav aria-label="Rechtliches"><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a></nav>
+</div>
+
 <div class="bar">
   <div class="wrap">
     <a class="brand" href="/"><img class="ic" src="icons/sage.png" alt="">bookery</a>
@@ -293,12 +308,6 @@ footer .asb:hover{text-decoration:none}
   </details>
 </section>
 
-<section class="pg" id="farben" data-name="Farben" style="padding-top:0">
-  <h2>Wähl deine Farbe.</h2>
-  <p class="lead">Sechs Farbwelten färben die ganze App – auf Wunsch sogar das App-Icon. Diese Seite macht mit.</p>
-  <div class="icons" id="icons" role="group" aria-label="Farbwelt wählen"><button type="button" data-p="sage" aria-pressed="true" aria-label="Salbei"><img src="icons/sage.png" alt="" width="64" height="64"></button><button type="button" data-p="rose" aria-pressed="false" aria-label="Rosé"><img src="icons/rose.png" alt="" width="64" height="64"></button><button type="button" data-p="lavender" aria-pressed="false" aria-label="Lavendel"><img src="icons/lavender.png" alt="" width="64" height="64"></button><button type="button" data-p="sky" aria-pressed="false" aria-label="Himmel"><img src="icons/sky.png" alt="" width="64" height="64"></button><button type="button" data-p="peach" aria-pressed="false" aria-label="Pfirsich"><img src="icons/peach.png" alt="" width="64" height="64"></button><button type="button" data-p="graphite" aria-pressed="false" aria-label="Graphit"><img src="icons/graphite.png" alt="" width="64" height="64"></button></div>
-</section>
-
 <section class="pg" id="preis" data-name="Preis" style="border-top:1px solid var(--rule)">
   <p class="folio">Seite 5</p>
   <h2 class="free">14 Tage gratis.</h2>
@@ -371,7 +380,7 @@ footer .asb:hover{text-decoration:none}
       </div>
       <nav aria-labelledby="f-app">
         <h2 id="f-app">App</h2>
-        <ul><li><a href="#einblick">Einblick</a></li><li><a href="#funktionen">Funktionen</a></li><li><a href="#farben">Farben</a></li><li><a href="#preis">Preis</a></li></ul>
+        <ul><li><a href="#einblick">Einblick</a></li><li><a href="#funktionen">Funktionen</a></li><li><a href="#farben">Farbe ändern</a></li><li><a href="#preis">Preis</a></li></ul>
       </nav>
       <nav aria-labelledby="f-hilfe">
         <h2 id="f-hilfe">Hilfe</h2>

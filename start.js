@@ -25,24 +25,41 @@
     set('page', i ? pal.paper[1] : '#FBFCF9'); set('foot', pal.paper[1]); set('rule', i ? pal.border[1] : pal.border[0]);
     $$('meta[name="theme-color"]').forEach(m => m.setAttribute('content', i ? pal.paper[1] : '#FBFCF9'));
     $$('.ic').forEach(img => img.src = 'icons/' + current + '.png');
-    $$('#icons button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === current));
     dispatchEvent(new CustomEvent('bookery:palette', { detail: current }));
   }
   apply();
   dark.addEventListener('change', apply);
   // Farbwahl: gilt für die ganze Seite und breitet sich als Welle von der Stelle des Antippens aus.
-  window.bookeryFarbe = (id, el) => {
-    if (!P[id] || id === current) return;
+  window.bookeryFarbe = (id, el, danach) => {
+    if (!P[id] || (id === current && !danach)) return;
     const wechseln = () => {
       current = id;
       try { localStorage.setItem('bookery.palette', current); } catch (e) {}
       apply();
+      if (danach) danach();
     };
     if (!window.bookeryWelle) return wechseln();
     const r = el.getBoundingClientRect();
     window.bookeryWelle(r.left + r.width / 2, r.top + r.height / 2, P[id].accent[0], wechseln);
   };
-  $$('#icons button').forEach(b => b.addEventListener('click', () => window.bookeryFarbe(b.dataset.p, b)));
+  // Eingang mit der Farbwahl: solange er offen ist, ruht der Rest der Seite.
+  const rest = () => $$('body > .bar, body > main, body > footer');
+  const offen = () => root.classList.contains('farbwahl');
+  const sperren = an => rest().forEach(e => { e.inert = an; });
+  const oeffnen = () => {
+    root.classList.add('farbwahl');
+    sperren(true);
+    $('#icons button').focus({ preventScroll: true });
+  };
+  const schliessen = () => {
+    root.classList.remove('farbwahl');
+    sperren(false);
+    if (location.hash === '#farben') history.replaceState(null, '', location.pathname + location.search);
+    dispatchEvent(new CustomEvent('bookery:los'));
+  };
+  $$('#icons button').forEach(b => b.addEventListener('click', () => window.bookeryFarbe(b.dataset.p, b, schliessen)));
+  $$('a[href="#farben"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); oeffnen(); }));
+  addEventListener('hashchange', () => { if (location.hash === '#farben') oeffnen(); });
 
   // Story im Kopf
   const colors = [P[current].accent[0], '#336A98', '#B0405F', '#634EA8', '#283C34'];
@@ -55,7 +72,7 @@
     $('#k2').style.setProperty('--s', colors[idx]);
   };
   const tick = t => {
-    if (!paused && last !== null) {
+    if (!paused && !offen() && last !== null) {
       done += Math.min(t - last, 100);
       bars[idx].style.width = Math.min(100, done / DUR * 100) + '%';
       if (done >= DUR) go(idx + 1);
@@ -68,6 +85,9 @@
   $('.tap.prev').addEventListener('click', () => go(idx - 1));
   pause.addEventListener('click', () => { paused = !paused; label(); });
   label(); go(0); requestAnimationFrame(tick);
+  // Die Story beginnt erst, wenn die Farbe gewählt ist.
+  addEventListener('bookery:los', () => go(0));
+  if (offen()) oeffnen();
   addEventListener('bookery:palette', e => {
     colors[0] = P[e.detail].accent[0];
     if (idx === 0) $('#k2').style.setProperty('--s', colors[0]);
