@@ -18,6 +18,7 @@
   function apply() {
     const pal = P[current], i = dark.matches ? 1 : 0;
     for (const k in pal) root.style.setProperty('--' + k, pal[k][i]);
+    root.style.setProperty('--foot', pal.paper[1]);
     root.style.setProperty('--on-accent', dark.matches ? pal.paper[1] : pal.card[0]);
     document.querySelectorAll('meta[name="theme-color"]').forEach((m, n) => m.setAttribute('content', pal.paper[n]));
     document.querySelectorAll('.app-icon').forEach(img => img.src = '/icons/' + current + '.png');
@@ -25,9 +26,9 @@
   apply();
   dark.addEventListener('change', apply);
 
-  // Kopfzeile bekommt beim Scrollen eine Linie.
-  const nav = document.getElementById('nav');
-  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
+  // Lesefortschritt in der Kopfzeile, wie auf der Startseite.
+  const prog = document.getElementById('prog');
+  const onScroll = () => { prog.style.width = (scrollY / (root.scrollHeight - root.clientHeight) * 100 || 0) + '%'; };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   // Inhaltsverzeichnis: markiert den Abschnitt, der gerade gelesen wird.
