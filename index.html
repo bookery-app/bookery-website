@@ -136,6 +136,13 @@ body{background:var(--page);color:var(--ink);font:18px/1.65 var(--serif)}
 .toc li.open{background:var(--bg);color:#fff}.toc li.open .dots{border-color:transparent}.toc li.open .m{visibility:hidden}
 @media (max-width:760px){.toc{columns:1}}
 
+.lz{padding:104px 0}
+.lz>h2{font-size:clamp(2.7rem,7.4vw,6rem);line-height:.98;letter-spacing:-.035em;text-align:center;text-wrap:balance;margin:0 auto 18px;padding:0 16px}
+.allf{width:min(1080px,100% - 40px);max-width:none;margin:40px auto 0;border:0}
+.allf>summary{text-align:center;padding:12px;text-decoration:underline;cursor:pointer}
+.allf>summary::after,.allf[open]>summary::after{content:none}
+.allf .toc .body p{padding:0}
+@media (max-width:760px){.lz{padding:72px 0}}
 .icons{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .icons button{all:unset;cursor:pointer;border-radius:16px;transition:transform .3s cubic-bezier(.2,.8,.2,1.3)}
 .icons img{width:64px;height:64px;border-radius:15px}
@@ -252,11 +259,12 @@ footer .asb:hover{text-decoration:none}
   </div>
 </section>
 
-<section class="pg" id="funktionen" data-name="Funktionen">
-  <p class="folio">Seite 4</p>
-  <h2>Nur das, was du zum Lesen brauchst.</h2>
-  <p class="lead">Tipp auf eine Zeile, um mehr zu lesen.</p>
-  <ol class="toc" id="toc">
+<section class="lz" id="funktionen" data-name="Funktionen">
+  <h2>Bau dir dein Lesezimmer.</h2>
+  <div id="lesezimmer"></div>
+  <details class="allf">
+    <summary>Alle Funktionen als Liste</summary>
+    <ol class="toc" id="toc">
     <li style="--bg:#47785B"><button type="button" aria-expanded="false" aria-controls="f0"><span>Fortschritt im Blick</span><span class="dots"></span><span class="m">Seite 268 von 412</span></button><div class="body" id="f0" hidden><big>Seite 268 von 412</big><p>Du weißt immer, wo du stehst und wie viel noch vor dir liegt – ohne selbst zu rechnen, auch bei E‑Books und Hörbüchern.</p><small>Buch, Kindle, tolino, Kobo, Audible, Spotify</small></div></li>
     <li style="--bg:#B0405F"><button type="button" aria-expanded="false" aria-controls="f1"><span>Dein Treppchen</span><span class="dots"></span><span class="m">🥇 🥈 🥉</span></button><div class="body" id="f1" hidden><big>🥇 🥈 🥉</big><p>Deine drei Lieblingsbücher stehen ganz oben – und du hast sie immer im Blick.</p></div></li>
     <li style="--bg:#634EA8"><button type="button" aria-expanded="false" aria-controls="f2"><span>Regale wie zu Hause</span><span class="dots"></span><span class="m">Bis zu 10 Regale</span></button><div class="body" id="f2" hidden><big>Bis zu 10 Regale</big><p>Du stellst jedes Buch an seinen Platz – in bis zu zehn Regalen, so sortiert, wie du willst. Ein Wisch, und du stehst vor dem nächsten.</p></div></li>
@@ -276,6 +284,7 @@ footer .asb:hover{text-decoration:none}
     <li style="--bg:#B8511B"><button type="button" aria-expanded="false" aria-controls="f16"><span>Backup als Datei</span><span class="dots"></span><span class="m">Backup.bookery</span></button><div class="body" id="f16" hidden><big>Backup.bookery</big><p>Deine Bibliothek bleibt dir erhalten, auch wenn du das iPhone wechselst oder es verloren geht. bookery erinnert dich ab und zu daran.</p></div></li>
   </ol>
   <p class="more-link"><i>Weitere Funktionen kommen dazu. Du gestaltest mit: Sag über „Feedback“ in der App, was dir beim Lesen fehlt.</i></p>
+  </details>
 </section>
 
 <section class="pg" id="farben" data-name="Farben" style="padding-top:0">
@@ -365,5 +374,6 @@ footer .asb:hover{text-decoration:none}
 </footer>
 
 <script src="start.js"></script>
+<script src="lesezimmer.js"></script>
 </body>
 </html>
