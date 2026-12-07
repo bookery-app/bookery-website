@@ -8,35 +8,99 @@
     peach:    { paper:['#F9EBE1','#241A14'], card:['#FEFAF5','#3B2E26'], border:['#F2DBCC','#5E4939'], chip:['#FAECE2','#4A382D'], ink:['#4A3226','#FCFBF9'], muted:['#8D7A6E','#C7BCB5'], accent:['#B8511B','#F0B694'], soft:['#E6B18E','#C2825B'], 'accent-card':['#F6DDCE','#442F21'] },
     graphite: { paper:['#EAEDEF','#191A1C'], card:['#FBFCFD','#2D2E31'], border:['#DCE0E2','#484B51'], chip:['#EBEDEF','#393A3E'], ink:['#2B2B2E','#FAFAFB'], muted:['#7A7A7F','#BABABE'], accent:['#4B5B6B','#B5C1CE'], soft:['#B4BEC7','#838F9B'], 'accent-card':['#DEE4EA','#2E3238'] },
   };
-  const dark = matchMedia('(prefers-color-scheme: dark)');
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const root = document.documentElement;
-  const icons = document.querySelectorAll('.app-icon');
-  const big = document.getElementById('bigIcon');
-  const meta = document.querySelectorAll('meta[name="theme-color"]');
+  const dark = matchMedia('(prefers-color-scheme: dark)');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Farbwelt: gemerkt wie auf den anderen Seiten
   let current = 'sage';
   try { current = localStorage.getItem('bookery.palette') || 'sage'; } catch (e) {}
   if (!P[current]) current = 'sage';
-
-  function apply(id, animate) {
-    const pal = P[id], i = dark.matches ? 1 : 0;
-    for (const k in pal) root.style.setProperty('--' + k, pal[k][i]);
-    root.style.setProperty('--on-accent', dark.matches ? pal.paper[1] : pal.card[0]);
-    meta.forEach((m, n) => m.setAttribute('content', pal.paper[n]));
-    icons.forEach(img => img.src = 'icons/' + id + '.png');
-    document.querySelectorAll('.swatch').forEach(b => b.setAttribute('aria-pressed', b.dataset.palette === id));
-    if (animate && big) { big.classList.add('pop'); setTimeout(() => big.classList.remove('pop'), 180); }
+  function apply() {
+    const pal = P[current], i = dark.matches ? 1 : 0;
+    const set = (k, v) => root.style.setProperty('--' + k, v);
+    set('accent', pal.accent[i]); set('brand', pal.accent[0]); set('ink', pal.ink[i]); set('soft', pal.soft[i]);
+    set('paper', i ? pal.card[1] : pal.paper[0]); set('surface', i ? pal.card[1] : '#FFFFFF');
+    set('page', i ? pal.paper[1] : '#FBFCF9'); set('rule', i ? pal.border[1] : pal.border[0]);
+    $$('meta[name="theme-color"]').forEach(m => m.setAttribute('content', i ? pal.paper[1] : '#FBFCF9'));
+    $$('.ic').forEach(img => img.src = 'icons/' + current + '.png');
+    $$('#icons button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === current));
   }
-  apply(current, false);
-  dark.addEventListener('change', () => apply(current, false));
-  document.querySelectorAll('.swatch').forEach(b => b.addEventListener('click', () => {
-    current = b.dataset.palette;
+  apply();
+  dark.addEventListener('change', apply);
+  $$('#icons button').forEach(b => b.addEventListener('click', () => {
+    current = b.dataset.p;
     try { localStorage.setItem('bookery.palette', current); } catch (e) {}
-    apply(current, true);
+    apply();
   }));
 
-  // Kopfzeile bekommt beim Scrollen eine Linie.
-  const nav = document.getElementById('nav');
-  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
+  // Story im Kopf
+  const colors = ['#47785B', '#336A98', '#B0405F', '#634EA8', '#283C34'];
+  const slides = $$('.slide'), bars = $$('#bars b'), pause = $('.pause'), DUR = 3800;
+  let idx = 0, done = 0, last = null, paused = reduce;
+  const go = n => {
+    idx = (n + slides.length) % slides.length; done = 0;
+    slides.forEach((s, k) => s.classList.toggle('on', k === idx));
+    bars.forEach((b, k) => { b.style.width = k < idx ? '100%' : '0'; });
+    $('#k2').style.setProperty('--s', colors[idx]);
+  };
+  const tick = t => {
+    if (!paused && last !== null) {
+      done += Math.min(t - last, 100);
+      bars[idx].style.width = Math.min(100, done / DUR * 100) + '%';
+      if (done >= DUR) go(idx + 1);
+    }
+    last = t;
+    requestAnimationFrame(tick);
+  };
+  const label = () => { pause.textContent = paused ? '▶' : '❚❚'; pause.setAttribute('aria-label', paused ? 'Abspielen' : 'Anhalten'); };
+  $('.tap.next').addEventListener('click', () => go(idx + 1));
+  $('.tap.prev').addEventListener('click', () => go(idx - 1));
+  pause.addEventListener('click', () => { paused = !paused; label(); });
+  label(); go(0); requestAnimationFrame(tick);
+
+  // Inhaltsverzeichnis aufklappen
+  $$('.toc button').forEach(b => b.addEventListener('click', () => {
+    const li = b.parentElement, open = li.classList.toggle('open');
+    b.setAttribute('aria-expanded', open); li.lastElementChild.hidden = !open;
+  }));
+
+  // Kontaktformular (Server: api/testen.py). Klappt das Senden nicht, geht es per E-Mail.
+  const form = $('#cform'), note = $('#cnote'), mail = $('#cmail'), text = $('#ctext'), send = $('.send');
+  const noteHTML = note.innerHTML;
+  const say = (t, bad) => { note.textContent = t; note.classList.toggle('error', !!bad); };
+  [mail, text].forEach(f => f.addEventListener('input', () => {
+    f.removeAttribute('aria-invalid'); note.innerHTML = noteHTML; note.classList.remove('error');
+  }));
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const badMail = !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(mail.value.trim()), empty = !text.value.trim();
+    mail.setAttribute('aria-invalid', badMail); text.setAttribute('aria-invalid', empty);
+    if (badMail) { say('Bitte gib deine E-Mail-Adresse an, damit wir antworten können.', true); return mail.focus(); }
+    if (empty) { say('Schreib uns kurz, worum es geht.', true); return text.focus(); }
+    send.disabled = true; send.textContent = 'Wird gesendet …';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)) });
+      if (!res.ok) throw new Error('server');
+      form.reset(); say('Danke, ist angekommen. Wir antworten per E-Mail, schau auch im Spam-Ordner nach.');
+    } catch (e) {
+      say('Das hat gerade nicht geklappt. ', true);
+      const link = document.createElement('a');
+      link.href = 'mailto:support@bookery-app.de?subject=bookery&body=' + encodeURIComponent(text.value.trim());
+      link.textContent = 'Per E-Mail senden';
+      note.append(link);
+    } finally { send.disabled = false; send.textContent = 'Nachricht senden'; }
+  });
+
+  // Lesefortschritt
+  const pages = $$('main [data-name]').filter(p => p.dataset.name !== 'Farben');
+  $('#of').textContent = pages.length;
+  const onScroll = () => {
+    $('#prog').style.width = (root.scrollTop / (root.scrollHeight - root.clientHeight) * 100 || 0) + '%';
+    let i = 0; pages.forEach((p, k) => { if (p.getBoundingClientRect().top < innerHeight * .4) i = k; });
+    $('#pgn').textContent = i + 1; $('#sect').textContent = pages[i].dataset.name;
+  };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   // Kommt man von außen mit #preis o. ä. herein, springt Safari ohne scroll-padding-top
@@ -55,76 +119,4 @@
     addEventListener('load', () => requestAnimationFrame(align), { once: true });
   }
 
-  // Einblenden beim Scrollen, das Regal füllt sich einmal.
-  const show = el => el.classList.add(el.id === 'shelf' ? 'filled' : 'in');
-  // Der Kopf (Text und Telefone) blendet sofort beim Laden ein, nicht erst beim Scrollen: Auf dem iPhone
-  // liegen die Telefone unter dem Text knapp außerhalb des Bildschirms und tauchten sonst plötzlich auf.
-  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('.hero .reveal').forEach(show)));
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
-    }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.reveal, #shelf').forEach(el => io.observe(el));
-  } else {
-    document.querySelectorAll('.reveal, #shelf').forEach(show);
-  }
-
-  // Galerie: Pfeile blättern um ein Telefon.
-  const gallery = document.getElementById('gallery');
-  document.querySelectorAll('.gallery-nav button').forEach(b => b.addEventListener('click', () => {
-    selbst();
-    const step = gallery.querySelector('.shot').getBoundingClientRect().width + 28;
-    gallery.scrollBy({ left: step * Number(b.dataset.dir), behavior: 'smooth' });
-  }));
-
-  // Beim Herunterscrollen wandert die Galerie von selbst ein Stück nach rechts --
-  // so sieht man, dass es seitlich weitergeht. Fasst man sie selbst an, hört das auf.
-  let wandert = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let jetzt = 0, gesetzt = 0, frame = 0;
-  function selbst() {
-    if (!wandert) return;
-    wandert = false;
-    cancelAnimationFrame(frame);
-    gallery.classList.remove('wandert');
-  }
-  // Selbst angefasst heißt: seitlich bewegt (Wischen, Trackpad, Tasten) -- senkrechtes
-  // Scrollen über der Galerie soll das Wandern nicht abschalten.
-  gallery.addEventListener('scroll', () => { if (Math.abs(gallery.scrollLeft - gesetzt) > 3) selbst(); }, { passive: true });
-  gallery.addEventListener('keydown', selbst);
-  const ziel = () => {
-    const r = gallery.getBoundingClientRect(), h = innerHeight;
-    // 0, wenn die Galerie unten ins Bild kommt, 1, wenn sie oben fast hinaus ist.
-    const t = Math.min(1, Math.max(0, (h - r.top) / (h + r.height * 0.5)));
-    const step = gallery.querySelector('.shot').getBoundingClientRect().width + 28;
-    return t * Math.min(step * 1.5, gallery.scrollWidth - gallery.clientWidth);
-  };
-  const schritt = () => {
-    if (!wandert) return;
-    const z = ziel();
-    jetzt += (z - jetzt) * 0.12;
-    if (Math.abs(z - jetzt) < 0.5) jetzt = z;
-    gallery.scrollLeft = jetzt;
-    gesetzt = gallery.scrollLeft;
-    if (jetzt !== z) frame = requestAnimationFrame(schritt);
-  };
-  if (wandert) {
-    gallery.classList.add('wandert');
-    addEventListener('scroll', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(schritt); }, { passive: true });
-    schritt();
-  }
-
-  // Nach oben: runder Knopf unten rechts, erscheint nach knapp einer Bildschirmhöhe (wie auf dustingotte.de).
-  {
-    const toTop = document.createElement('button');
-    toTop.type = 'button';
-    toTop.className = 'to-top';
-    toTop.setAttribute('aria-label', 'Nach oben');
-    toTop.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
-    const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: ruhig ? 'auto' : 'smooth' }));
-    document.body.appendChild(toTop);
-    const zeigen = () => toTop.classList.toggle('show', scrollY > innerHeight * 0.8);
-    addEventListener('scroll', zeigen, { passive: true });
-    zeigen();
-  }
 })();
