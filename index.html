@@ -149,10 +149,19 @@ body{background:var(--page);color:var(--ink);font:18px/1.65 var(--serif)}
 .icons button[aria-pressed=true]{transform:translateY(-8px) scale(1.08)}
 .icons button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
-.price{font-size:clamp(4.5rem,11vw,8rem);line-height:1;letter-spacing:-.03em;margin:20px 0 4px}
-table{width:100%;max-width:640px;border-collapse:collapse;margin-top:28px;font-size:.98rem}
-th,td{padding:9px 0;border-bottom:1px solid var(--rule);text-align:left;font-weight:400}
-thead th{font-style:italic;opacity:.65}td{text-align:center;width:6.5em}
+.free{font-size:clamp(3.2rem,9vw,7rem);line-height:.98;letter-spacing:-.035em}
+.then{margin-top:14px;font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.2}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px;align-items:start;max-width:760px}
+.plan{border-radius:24px;padding:28px;background:var(--paper)}
+.plan h3{font-size:1.9rem}
+.plan .when{font:400 .92rem/1.45 var(--sans);opacity:.8;margin-top:4px}
+.plan ul{list-style:none;padding:0;margin-top:20px;display:grid;gap:10px}
+.plan li{position:relative;padding-left:28px;line-height:1.4}
+.plan li::before{content:"✓";position:absolute;left:0;font-family:var(--sans);font-weight:700;color:var(--accent)}
+.full-v{background:var(--brand);color:#fff}
+.full-v li::before{color:#fff}
+.redeem{margin-top:20px;font-size:.95rem}
+@media (max-width:640px){.plans{grid-template-columns:1fr}.plan{padding:22px}}
 .act{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:28px}
 .act img{width:56px;height:56px;background:#fff;padding:4px;border-radius:6px}
 details{border-bottom:1px solid var(--rule);max-width:720px}
@@ -292,12 +301,22 @@ footer .asb:hover{text-decoration:none}
 
 <section class="pg" id="preis" data-name="Preis" style="border-top:1px solid var(--rule)">
   <p class="folio">Seite 5</p>
-  <h2>Erst lesen, dann entscheiden.</h2>
-  <p class="price">2,99 €</p>
-  <p>Einmalig, nach 14 Tagen gratis, mit Familienfreigabe.</p>
-  <p style="margin-top:14px">14 Tage lang ist in bookery alles frei – ohne Konto und ohne Zahlungsdaten. Gefällt dir die App, schaltest du sie mit einem einmaligen Kauf für immer frei. Kein Abo, keine Werbung.</p>
-  <table><thead><tr><td></td><th scope="col">Ohne Kauf</th><th scope="col">Mit Kauf</th></tr></thead><tbody><tr><th scope="row">Bücher ansehen und bearbeiten</th><td>ja</td><td>ja</td></tr><tr><th scope="row">Backup</th><td>ja</td><td>ja</td></tr><tr><th scope="row">Neue Bücher hinzufügen</th><td>–</td><td>ja</td></tr><tr><th scope="row">Lesesitzungen</th><td>–</td><td>ja</td></tr><tr><th scope="row">Dein Lesejahr</th><td>–</td><td>ja</td></tr><tr><th scope="row">Kosten und Wert</th><td>–</td><td>ja</td></tr><tr><th scope="row">Reihen in der Suche</th><td>–</td><td>ja</td></tr><tr><th scope="row">Weitere Regale</th><td>–</td><td>ja</td></tr></tbody></table>
-  <p style="margin-top:14px;font-size:.95rem">Deine Bücher bleiben immer lesbar, bearbeitbar und lassen sich sichern. Kaufen, wiederherstellen oder einen Code einlösen: Einstellungen → „bookery freischalten“.</p>
+  <h2 class="free">14 Tage gratis.</h2>
+  <p class="then">Danach nur 2,99 €. Einmal.</p>
+  <p class="lead">Kein Abo, keine Werbung, keine weiteren Kosten. In den 14 Tagen nutzt du alles, ohne Konto und ohne Zahlungsdaten.</p>
+  <div class="plans">
+    <div class="plan">
+      <h3>Gratis</h3>
+      <p class="when">Ohne Kauf, nach den 14 Tagen</p>
+      <ul><li>Deine Bücher ansehen</li><li>Lesestand, Sterne und Notizen ändern</li><li>Backup erstellen</li></ul>
+    </div>
+    <div class="plan full-v">
+      <h3>Vollversion</h3>
+      <p class="when">2,99 € einmalig, mit Familienfreigabe</p>
+      <ul><li>Alles aus Gratis</li><li>Neue Bücher hinzufügen</li><li>Lesesitzungen</li><li>Dein Lesejahr</li><li>Kosten und Wert</li><li>Reihen in der Suche</li><li>Weitere Regale</li></ul>
+    </div>
+  </div>
+  <p class="redeem">Kaufen, wiederherstellen oder einen Code einlösen: Einstellungen → „bookery freischalten“.</p>
   <div class="act"><a class="asb" href="https://apps.apple.com/app/id6819163618" aria-label="bookery im App Store laden"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Laden im</small><b>App Store</b></span></a><span class="qr"><img src="qr-bookery.svg" width="56" height="56" alt="QR-Code: bookery im App Store">Mit dem iPhone<br>scannen</span></div>
 </section>
 
