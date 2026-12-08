@@ -100,7 +100,7 @@ const finish = () => {
   $('#outro').hidden = false;
   $('#outro').innerHTML = `<h3>${n ? `Schön hast du’s, ${n.replace(/[<>&]/g, '')}.` : 'Schön hast du’s.'}</h3>
     <p>In der App richtest du dich genauso ein: deine Farbe, dein E-Reader, Hörbücher, Lesetimer und Empfehlungen. Und alles aus diesem Zimmer ist schon dabei, auch das, was du weggewischt hast.</p>
-    <p>14 Tage gratis, dann einmalig 2,99 €. Viel Spaß beim Lesen.</p>
+    <p>14 Tage gratis, dann einmalig 2,99 €. „Dein Lesejahr“ gehört zur Vollversion. Viel Spaß beim Lesen.</p>
     <a class="asb" href="${B.store}">${B.appleLogo}<span><small>Laden im</small><b>App Store</b></span></a>
     <button type="button" class="again">Neu einrichten</button>`;
   $('.again').onclick = () => { build(); host.scrollIntoView({ block: 'start' }); };
