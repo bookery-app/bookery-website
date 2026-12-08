@@ -159,17 +159,21 @@ html.farbwahl,.farbwahl body{overflow:hidden}
 
 .free{font-size:clamp(3.2rem,9vw,7rem);line-height:.98;letter-spacing:-.035em}
 .then{margin-top:14px;font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.2}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px;align-items:start;max-width:760px}
-.plan{border-radius:24px;padding:28px;background:var(--paper)}
-.plan h3{font-size:1.9rem}
-.plan .when{font:400 .92rem/1.45 var(--sans);opacity:.8;margin-top:4px}
-.plan ul{list-style:none;padding:0;margin-top:20px;display:grid;gap:10px}
-.plan li{position:relative;padding-left:28px;line-height:1.4}
-.plan li::before{content:"✓";position:absolute;left:0;font-family:var(--sans);font-weight:700;color:var(--accent)}
-.full-v{background:var(--brand);color:#fff}
-.full-v li::before{color:#fff}
+.cmp{width:100%;max-width:760px;margin-top:36px;border-collapse:separate;border-spacing:0;table-layout:fixed;line-height:1.35}
+.cmp th,.cmp td{padding:13px 4px;border-bottom:1px solid var(--rule);text-align:center;vertical-align:middle}
+.cmp tr>:first-child{width:46%;padding-left:0;padding-right:10px;text-align:left;font-weight:400}
+.cmp thead th{vertical-align:top;padding-top:18px;font-size:1.3rem;line-height:1.15}
+.cmp thead small{display:block;margin-top:3px;font:400 .85rem/1.35 var(--sans);opacity:.8}
+.cmp tbody td{font:700 1.15rem var(--sans);color:var(--accent)}
+.cmp tbody td.no{color:color-mix(in srgb,var(--ink) 35%,transparent)}
+.cmp thead th:nth-child(2),.cmp tbody tr>:nth-child(2){background:var(--brand);color:#fff}
+.cmp thead th:nth-child(2){border-radius:18px 18px 0 0}
+.cmp tbody tr:last-child>*{border-bottom:0}
+.cmp tbody tr:last-child>:nth-child(2){border-radius:0 0 18px 18px}
+.cmp tbody td.no:nth-child(2){color:rgba(255,255,255,.65)}
+.cmp .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .redeem{margin-top:20px;font-size:.95rem}
-@media (max-width:640px){.plans{grid-template-columns:1fr}.plan{padding:22px}}
+@media (max-width:640px){.cmp{font-size:.92rem}.cmp tr>:first-child{width:43%}.cmp thead th{font-size:1rem}.cmp thead small{font-size:.74rem}}
 .act{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:28px}
 .act img{width:56px;height:56px;background:#fff;padding:4px;border-radius:6px}
 details{border-bottom:1px solid var(--rule);max-width:720px}
@@ -316,20 +320,24 @@ footer .asb:hover{text-decoration:none}
   <p class="folio">Seite 5</p>
   <h2 class="free">14 Tage gratis.</h2>
   <p class="then">Danach nur 2,99 €. Einmal.</p>
-  <p class="lead">In den 14 Tagen nutzt du fast alles, ohne Konto und ohne Zahlungsdaten. Erst danach schaltest du bookery frei. Kein Abo, keine Werbung, keine weiteren Kosten.</p>
-  <div class="plans">
-    <div class="plan">
-      <h3>Gratis</h3>
-      <p class="when">Ohne Kauf, nach den 14 Tagen</p>
-      <ul><li>Deine Bücher ansehen</li><li>Lesestand, Sterne und Notizen ändern</li><li>Backup erstellen</li></ul>
-    </div>
-    <div class="plan full-v">
-      <h3>Vollversion</h3>
-      <p class="when">2,99 € einmalig, mit Familienfreigabe</p>
-      <ul><li>Deine Bücher ansehen</li><li>Lesestand, Sterne und Notizen ändern</li><li>Backup erstellen</li><li>Neue Bücher hinzufügen</li><li>Lesesitzungen</li><li>Dein Lesejahr</li><li>Kosten und Wert</li><li>Reihen in der Suche</li><li>Weitere Regale</li></ul>
-    </div>
-  </div>
-  <p class="redeem">Kaufen, wiederherstellen oder einen Code einlösen: Einstellungen → „bookery freischalten“.</p>
+  <p class="lead">14 Tage lang nutzt du fast alles, ohne Konto und ohne Zahlungsdaten. Erst danach entscheidest du, ob du bookery freischaltest. Kein Abo, keine Werbung.</p>
+  <table class="cmp">
+    <thead>
+      <tr><td></td><th scope="col">14 Tage<small>gratis testen</small></th><th scope="col">Danach<small>ohne Kauf</small></th><th scope="col">Gekauft<small>2,99 € einmal</small></th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Deine Bücher ansehen</th><td><span aria-hidden="true">✓</span><span class="sr">ja</span></td><td><span aria-hidden="true">✓</span><span class="sr">ja</span></td><td><span aria-hidden="true">✓</span><span class="sr">ja</span></td></tr>
+      <tr><th scope="row">Lesestand, Sterne und Notizen ändern</th><td><span aria-hidden="true">✓</span><span class="sr">ja</span></td><td><span aria-hidden="true">✓</span><span class="sr">ja</span></td><td><span aria-hidden="true">✓</span><span class="sr">ja</span></td></tr>
+      <tr><th scope="row">Backup erstellen</th><td><span aria-hidden="true">✓</span><span class="sr">ja</span></td><td><span aria-hidden="true">✓</span><span class="sr">ja</span></td><td><span aria-hidden="true">✓</span><span class="sr">ja</span></td></tr>
+      <tr><th scope="row">Neue Bücher hinzufügen</th><td><span aria-hidden="true">✓</span><span class="sr">ja</span></td><td class="no"><span aria-hidden="true">–</span><span class="sr">nein</span></td><td><span aria-hidden="true">✓</span><span class="sr">ja</span></td></tr>
+      <tr><th scope="row">Lesesitzungen</th><td><span aria-hidden="true">✓</span><span class="sr">ja</span></td><td class="no"><span aria-hidden="true">–</span><span class="sr">nein</span></td><td><span aria-hidden="true">✓</span><span class="sr">ja</span></td></tr>
+      <tr><th scope="row">Kosten und Wert</th><td><span aria-hidden="true">✓</span><span class="sr">ja</span></td><td class="no"><span aria-hidden="true">–</span><span class="sr">nein</span></td><td><span aria-hidden="true">✓</span><span class="sr">ja</span></td></tr>
+      <tr><th scope="row">Reihen in der Suche</th><td><span aria-hidden="true">✓</span><span class="sr">ja</span></td><td class="no"><span aria-hidden="true">–</span><span class="sr">nein</span></td><td><span aria-hidden="true">✓</span><span class="sr">ja</span></td></tr>
+      <tr><th scope="row">Weitere Regale</th><td><span aria-hidden="true">✓</span><span class="sr">ja</span></td><td class="no"><span aria-hidden="true">–</span><span class="sr">nein</span></td><td><span aria-hidden="true">✓</span><span class="sr">ja</span></td></tr>
+      <tr><th scope="row">Dein Lesejahr</th><td class="no"><span aria-hidden="true">–</span><span class="sr">nein</span></td><td class="no"><span aria-hidden="true">–</span><span class="sr">nein</span></td><td><span aria-hidden="true">✓</span><span class="sr">ja</span></td></tr>
+    </tbody>
+  </table>
+  <p class="redeem">Mit Familienfreigabe. Kaufen, wiederherstellen oder einen Code einlösen: Einstellungen → „bookery freischalten“.</p>
   <div class="act"><a class="asb" href="https://apps.apple.com/app/id6819163618" aria-label="bookery im App Store laden"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Laden im</small><b>App Store</b></span></a><span class="qr"><img src="qr-bookery.svg" width="56" height="56" alt="QR-Code: bookery im App Store">Mit dem iPhone<br>scannen</span></div>
 </section>
 
